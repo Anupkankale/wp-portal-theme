@@ -1,0 +1,43 @@
+.calls-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.call-card {
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.status-badge.open {
+    background: #ecfdf5;
+    color: #059669;
+}
+
+.status-badge.closed {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.detail {
+    background: #f8fafc;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    text-align: center;
+}
+
+.detail .label {
+    color: var(--color-text-secondary);
+}
+
+.detail .value {
+    color: var(--color-text-primary);
+}
+
+.call-analysis {
+    color: var(--color-text-primary);
+    background: #f8fafc;
+    border: 1px solid var(--color-border);
+}
