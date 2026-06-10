@@ -126,9 +126,15 @@ $user = wp_get_current_user();
                                         <a href="<?php echo get_edit_post_link($pid); ?>" class="btn-action edit" title="Edit Detail">
                                             <span>✏️</span> Edit
                                         </a>
-                                        <a href="<?php echo get_delete_post_link($pid); ?>" class="btn-action delete" onclick="return confirm('Permanent delete?')" title="Delete Pick">
-                                            <span>🗑️</span> Del
-                                        </a>
+                                        <?php 
+                                        $del_link = get_delete_post_link($pid); 
+                                        if ($del_link) : ?>
+                                            <a href="<?php echo $del_link; ?>" class="btn-action delete" onclick="return confirm('Permanent delete?')" title="Delete Pick">
+                                                <span>🗑️</span> Del
+                                            </a>
+                                        <?php else : ?>
+                                            <span class="text-xs text-muted">No Delete Perms</span>
+                                        <?php endif; ?>
                                     </div>
                                 </td>
                             </tr>

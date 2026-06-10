@@ -13,7 +13,7 @@ function anup_theme_register_roles() {
         'read' => true,
     ) );
 
-    // 3. Stock Advisor Role
+    // 3. Stock Advisor Role - FULL MANAGEMENT CAPS
     add_role( 'stock_advisor', 'Stock Advisor', array(
         'read' => true,
         'edit_posts' => true,
@@ -22,16 +22,22 @@ function anup_theme_register_roles() {
         // Stock Call Permissions
         'edit_wpf_stock_calls' => true,
         'edit_others_wpf_stock_calls' => true,
+        'edit_published_wpf_stock_calls' => true,
         'publish_wpf_stock_calls' => true,
         'read_wpf_stock_calls' => true,
         'delete_wpf_stock_calls' => true,
+        'delete_others_wpf_stock_calls' => true,
+        'delete_published_wpf_stock_calls' => true,
         
         // Client Stock Permissions
         'edit_wpf_client_stocks' => true,
         'edit_others_wpf_client_stocks' => true,
+        'edit_published_wpf_client_stocks' => true,
         'publish_wpf_client_stocks' => true,
         'read_wpf_client_stocks' => true,
         'delete_wpf_client_stocks' => true,
+        'delete_others_wpf_client_stocks' => true,
+        'delete_published_wpf_client_stocks' => true,
     ) );
 }
 add_action( 'init', 'anup_theme_register_roles' );
@@ -50,7 +56,7 @@ function anup_theme_restrict_advisor_menu() {
         remove_menu_page( 'users.php' );                  // Users
         remove_menu_page( 'tools.php' );                  // Tools
         remove_menu_page( 'options-general.php' );        // Settings
-        remove_menu_page( 'edit.php?post_type=wpf_project' ); // Client Projects (Optional, keeping Stocks only)
+        remove_menu_page( 'edit.php?post_type=wpf_project' ); // Client Projects
     }
 }
 add_action( 'admin_menu', 'anup_theme_restrict_advisor_menu', 999 );
